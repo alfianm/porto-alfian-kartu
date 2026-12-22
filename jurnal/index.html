@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tulisan — Alfian Maulana</title>
+  <!-- Belum ada tulisan: halaman ini tidak diindeks, tidak ada di menu, dan tidak ada di sitemap.
+       Saat tulisan pertama terbit: hapus meta robots ini, tambahkan "Tulisan" ke menu di semua halaman,
+       dan masukkan /jurnal/ serta alamat tulisannya ke sitemap.xml. Templatnya ada di folder laporan
+       (porto-alfian-kartu-laporan/templat-tulisan.html), bukan di situs. -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Tulisan Alfian Maulana tentang pengembangan software, AI dan otomasi, studi kasus proyek, perjalanan sebagai developer, dan teknologi untuk usaha.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#171514" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0D0C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/jost-nama.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Tema pilihan pengunjung (Terang/Gelap/Hitam); tanpa pilihan, halaman mengikuti sistem.
+    try {
+      var tema = localStorage.getItem('tema');
+      if (tema === 'terang' || tema === 'gelap' || tema === 'hitam') {
+        document.documentElement.setAttribute('data-tema', tema);
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = tema === 'terang' ? '#171514' : '#0E0D0C'; });
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="am-logo" viewBox="0 0 365 208"><path d="M 76 208 C 30 208 0 171 0 116 C 0 53 49 0 112 0 C 144 0 171 8 187 23 C 200 35 206 50 205 67 C 203 89 189 105 169 124 C 156 137 148 149 143 160 L 143 111 C 143 92 129 78 111 78 C 93 78 78 92 78 112 L 78 205 Q 78 208 76 208 Z"/><path d="M 198 16 C 216 5 238 0 259 0 C 319 0 365 48 365 113 L 365 205 Q 365 208 362 208 L 290 208 Q 288 208 288 205 L 288 119 C 288 101 274 87 257 87 C 240 87 226 101 226 119 L 226 205 Q 226 208 223 208 L 149 208 Q 146 208 146 205 C 146 175 159 154 181 133 C 207 109 221 90 221 65 C 221 45 213 29 198 16 Z"/></symbol></svg>
+  <a class="lompat" href="#isi">Lewati ke isi</a>
+
+  <header class="bilah">
+    <div class="bilah-dalam wadah">
+      <a class="merek" href="../">
+        <svg class="merek-logo" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg>
+        <strong>Alfian Maulana</strong>
+        <span class="mono">Fullstack&nbsp;Developer&nbsp;· CTO&nbsp;SMKarier</span>
+      </a>
+      <nav class="nav-utama" aria-label="Navigasi utama">
+        <a href="../#layanan">Layanan</a>
+        <a href="../#sistem">Sistem</a>
+        <a href="../#stack">Stack</a>
+        <a href="../#riwayat">Riwayat</a>
+        <a href="../#kontak">Kontak</a>
+      </nav>
+      <a class="status-kerja mono" href="../#kontak">Terbuka untuk proyek lepas &amp; kolaborasi</a>
+      <button class="tombol-tema" type="button" data-tema-tombol><span class="tema-ikon" aria-hidden="true"></span><span class="tema-nama" aria-hidden="true">Tema</span></button>
+      <span class="sr-only" role="status" aria-live="polite" data-tema-status></span>
+      <a class="bilah-kontak" href="../#kontak">Kontak</a>
+    </div>
+  </header>
+
+  <main id="isi" tabindex="-1">
+    <section class="sk-pembuka permukaan-gelap" id="atas" aria-labelledby="sk-judul">
+      <div class="wadah">
+        <h1 class="sk-judul" id="sk-judul">Tulisan</h1>
+        <p class="sk-lede">Catatan saya tentang membuat aplikasi untuk kantor dan usaha.</p>
+      </div>
+    </section>
+
+    <section class="sk-isi permukaan-terang" aria-label="Daftar tulisan">
+      <div class="wadah layanan-daftar">
+        <div class="ly">
+          <h2 class="ly-judul">Topik</h2>
+          <div class="ly-isi"><ul class="chip-stack mono"><li>Pengembangan software</li><li>AI dan otomasi</li><li>Studi kasus proyek</li><li>Perjalanan developer</li><li>Teknologi untuk usaha</li></ul></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Terbit</h2>
+          <div class="ly-isi">
+            <p>Belum ada tulisan yang terbit. Sementara ini, tiga studi kasus berikut bisa dibaca lebih dulu.</p>
+            <p class="ly-contoh mono"><span>Studi kasus</span><a href="../karya/smkarier/">SMKarier</a><a href="../karya/laundry/">Laundry POS &amp; SaaS</a><a href="../karya/ctr/">CTR</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="permukaan-gelap">
+    <footer class="kaki kaki--sendiri wadah">
+      <p>© 2026 Alfian Maulana</p>
+      <a href="#atas">Kembali ke atas</a>
+    </footer>
+  </div>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

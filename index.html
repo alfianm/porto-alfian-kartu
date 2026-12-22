@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Alfian Maulana — Fullstack Developer, CTO &amp; Co-Founder SMKarier</title>
+  <meta name="description" content="Alfian Maulana, fullstack developer di Karawang dan CTO &amp; Co-Founder SMKarier. Membuat website, sistem internal, dan backend aplikasi mobile untuk perusahaan, instansi pemerintah, dan usaha kecil.">
+  <link rel="canonical" href="https://www.alfianmaulana.my.id/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alfian Maulana">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://www.alfianmaulana.my.id/">
+  <meta property="og:title" content="Alfian Maulana — Fullstack Developer, CTO &amp; Co-Founder SMKarier">
+  <meta property="og:description" content="Membuat website, sistem internal, dan backend aplikasi mobile untuk perusahaan, instansi pemerintah, dan usaha kecil. Contohnya aplikasi approval untuk PLN Indonesia Power, arsip surat Polda Metro Jaya, dan SaaS laundry.">
+  <meta property="og:image" content="https://www.alfianmaulana.my.id/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo AM dan nama Alfian Maulana, Fullstack Developer, CTO &amp; Co-Founder SMKarier">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#171514" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0D0C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-nama.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Tema pilihan pengunjung (Terang/Gelap/Hitam); tanpa pilihan, halaman mengikuti sistem.
+    try {
+      var tema = localStorage.getItem('tema');
+      if (tema === 'terang' || tema === 'gelap' || tema === 'hitam') {
+        document.documentElement.setAttribute('data-tema', tema);
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = tema === 'terang' ? '#171514' : '#0E0D0C'; });
+      }
+    } catch (e) {}
+    // Kipas di pembuka mulai tertutup hanya kalau gerak diizinkan; kalau main.js gagal, kipas tetap terbuka sendiri.
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('kipas-tutup');
+      setTimeout(function () { document.documentElement.classList.remove('kipas-tutup'); }, 2500);
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alfian Maulana",
+    "url": "https://www.alfianmaulana.my.id/",
+    "image": "https://www.alfianmaulana.my.id/og.png",
+    "jobTitle": ["Fullstack Developer", "CTO & Co-Founder SMKarier"],
+    "worksFor": { "@type": "Organization", "name": "PT SMKarier Inovasi Digital", "url": "https://smkarier.com" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Karawang", "addressCountry": "ID" },
+    "email": "mailto:alfianmaulana1411@gmail.com",
+    "sameAs": ["https://www.linkedin.com/in/alfianm"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Simbol AM dari brand kit (Harmony); warnanya mengikuti teks di sekitarnya. -->
+  <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="am-logo" viewBox="0 0 365 208"><path d="M 76 208 C 30 208 0 171 0 116 C 0 53 49 0 112 0 C 144 0 171 8 187 23 C 200 35 206 50 205 67 C 203 89 189 105 169 124 C 156 137 148 149 143 160 L 143 111 C 143 92 129 78 111 78 C 93 78 78 92 78 112 L 78 205 Q 78 208 76 208 Z"/><path d="M 198 16 C 216 5 238 0 259 0 C 319 0 365 48 365 113 L 365 205 Q 365 208 362 208 L 290 208 Q 288 208 288 205 L 288 119 C 288 101 274 87 257 87 C 240 87 226 101 226 119 L 226 205 Q 226 208 223 208 L 149 208 Q 146 208 146 205 C 146 175 159 154 181 133 C 207 109 221 90 221 65 C 221 45 213 29 198 16 Z"/></symbol></svg>
+  <a class="lompat" href="#isi">Lewati ke isi</a>
+
+  <header class="bilah">
+    <div class="bilah-dalam wadah">
+      <a class="merek" href="#atas">
+        <svg class="merek-logo" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg>
+        <strong>Alfian Maulana</strong>
+        <span class="mono">Fullstack&nbsp;Developer&nbsp;· CTO&nbsp;SMKarier</span>
+      </a>
+      <nav class="nav-utama" aria-label="Navigasi utama">
+        <a href="#layanan">Layanan</a>
+        <a href="#sistem">Sistem</a>
+        <a href="#stack">Stack</a>
+        <a href="#riwayat">Riwayat</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <a class="status-kerja mono" href="#kontak">Terbuka untuk proyek lepas &amp; kolaborasi</a>
+      <button class="tombol-tema" type="button" data-tema-tombol><span class="tema-ikon" aria-hidden="true"></span><span class="tema-nama" aria-hidden="true">Tema</span></button>
+      <span class="sr-only" role="status" aria-live="polite" data-tema-status></span>
+      <a class="bilah-kontak" href="#kontak">Kontak</a>
+    </div>
+  </header>
+
+  <main id="isi" tabindex="-1">
+
+    <!-- ============ Pembuka ============ -->
+    <section class="pembuka permukaan-gelap" id="atas" aria-labelledby="judul-utama">
+      <div class="pembuka-teks wadah">
+        <h1 class="pembuka-judul" id="judul-utama"><span>Mengubah masalah nyata</span> <span>menjadi solusi digital.</span></h1>
+        <div class="pembuka-sisi">
+          <p class="pembuka-lede">Saya Alfian Maulana, fullstack developer dan <span class="utuh">CTO &amp; Co-Founder</span> SMKarier. Sejak 2019 saya membuat website, sistem internal, dan backend aplikasi mobile untuk perusahaan, instansi pemerintah, dan usaha kecil.</p>
+          <p class="pembuka-aksi">
+            <a class="tombol tombol--merah" href="#kontak">Diskusikan proyek</a>
+            <a class="tombol tombol--garis" href="#sistem">Lihat karya</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Gerak tanda tangan: dua belas kartu dibagikan tertelungkup, lalu dibuka jadi kipas. -->
+      <div class="kipas-area">
+        <p class="kipas-ket mono" id="kipas-ket">12 sistem · pilih kartu untuk membaca</p>
+        <ol class="kipas" aria-labelledby="kipas-ket">
+          <li class="kipas-item" style="--i:0"><a class="kk" href="#s-01"><span class="kk-muka"><span class="kk-atas mono"><span>01</span><span>2023—2026</span></span><b class="kk-nama">CTR</b><span class="kk-sub">Compliance to Regulation</span><span class="kk-klien mono">PLN Indonesia Power</span><span class="kk-status mono" aria-hidden="true">Ditandatangani</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:1"><a class="kk" href="#s-02"><span class="kk-muka"><span class="kk-atas mono"><span>02</span><span>2023—2026</span></span><b class="kk-nama">TJSL</b><span class="kk-sub">Program CSR</span><span class="kk-klien mono">PLN Indonesia Power</span><span class="kk-status mono" aria-hidden="true">Terealisasi</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:2"><a class="kk" href="#s-03"><span class="kk-muka"><span class="kk-atas mono"><span>03</span><span>2023—2026</span></span><b class="kk-nama">LIQUID IP</b><span class="kk-sub">Feedback kepemimpinan</span><span class="kk-klien mono">PLN Indonesia Power</span><span class="kk-status mono" aria-hidden="true">Smart Plan</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:3"><a class="kk" href="#s-04"><span class="kk-muka"><span class="kk-atas mono"><span>04</span><span>2026</span></span><b class="kk-nama">Neraca Sampah</b><span class="kk-sub">Waste Management</span><span class="kk-klien mono">PLN Indonesia Power</span><span class="kk-status mono" aria-hidden="true">Terkelola</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:4"><a class="kk" href="#s-05"><span class="kk-muka"><span class="kk-atas mono"><span>05</span><span>2026</span></span><b class="kk-nama">SISDA ON 2.0</b><span class="kk-sub">Arsip digital surat</span><span class="kk-klien mono">Polda Metro Jaya</span><span class="kk-status mono" aria-hidden="true">Diarsipkan</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:5"><a class="kk" href="#s-06"><span class="kk-muka"><span class="kk-atas mono"><span>06</span><span>2026</span></span><b class="kk-nama">e-PPID</b><span class="kk-sub">Portal informasi publik</span><span class="kk-klien mono">Kementerian Investasi/BKPM</span><span class="kk-status mono" aria-hidden="true">Deploy berhasil</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:6"><a class="kk" href="#s-07"><span class="kk-muka"><span class="kk-atas mono"><span>07</span><span>2026</span></span><b class="kk-nama">ALVA</b><span class="kk-sub">Supplier Quality Portal</span><span class="kk-klien mono">PT Electra Mobilitas Indonesia</span><span class="kk-status mono" aria-hidden="true">Terkunci</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:7"><a class="kk" href="#s-08"><span class="kk-muka"><span class="kk-atas mono"><span>08</span><span>2025—2026</span></span><b class="kk-nama">Laundry</b><span class="kk-sub">POS, lalu SaaS</span><span class="kk-klien mono">Usaha laundry</span><span class="kk-status mono" aria-hidden="true">Multi-tenant</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:8"><a class="kk" href="#s-09"><span class="kk-muka"><span class="kk-atas mono"><span>09</span><span>2026</span></span><b class="kk-nama">Tiket Kapal</b><span class="kk-sub">OK Pulau Seribu</span><span class="kk-klien mono">PT Samudra Sumber Artha</span><span class="kk-status mono" aria-hidden="true">Lolos gerbang</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:9"><a class="kk" href="#s-10"><span class="kk-muka"><span class="kk-atas mono"><span>10</span><span>2024—2026</span></span><b class="kk-nama">Articoleder</b><span class="kk-sub">Kanal online &amp; MIS</span><span class="kk-klien mono">Articoleder</span><span class="kk-status mono" aria-hidden="true">Platinum</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:10"><a class="kk" href="#s-11"><span class="kk-muka"><span class="kk-atas mono"><span>11</span><span>2023—2026</span></span><b class="kk-nama">Level Four</b><span class="kk-sub">Back office konveksi</span><span class="kk-klien mono">Level Four</span><span class="kk-status mono" aria-hidden="true">Pengiriman</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+          <li class="kipas-item" style="--i:11"><a class="kk" href="#s-12"><span class="kk-muka"><span class="kk-atas mono"><span>12</span><span>2025—2026</span></span><b class="kk-nama">SMKarier</b><span class="kk-sub">Platform karier vokasi</span><span class="kk-klien mono">CTO &amp; Co-Founder</span><span class="kk-status mono" aria-hidden="true">Diterima</span></span><span class="kk-punggung" aria-hidden="true"></span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Profil ============ -->
+    <section class="profil permukaan-terang" id="profil" aria-labelledby="profil-judul">
+      <div class="wadah">
+        <h2 class="profil-pernyataan" id="profil-judul">Saya paling banyak membuat aplikasi internal kantor dengan Laravel dan Filament. Selain itu ada toko online, CMS, dan aplikasi untuk usaha kecil.</h2>
+
+        <ul class="angka bagi">
+          <li class="angka-butir">
+            <p class="angka-besar">7+</p>
+            <p class="angka-ket">tahun membuat aplikasi web, backend dan frontend</p>
+            <div class="pita" aria-hidden="true">
+              <span class="pita-seg pita-seg--1" style="--a:5.21%;--w:13.54%"></span>
+              <span class="pita-seg pita-seg--2" style="--a:18.75%;--w:40.63%"></span>
+              <span class="pita-seg pita-seg--3" style="--a:59.38%;--w:39.58%"></span>
+              <span class="pita-th mono">2019</span>
+              <span class="pita-th mono">2026</span>
+            </div>
+          </li>
+          <li class="angka-butir">
+            <p class="angka-besar">5+</p>
+            <p class="angka-ket">aplikasi internal untuk PLN Indonesia Power</p>
+            <ul class="kipas-mini" aria-hidden="true">
+              <li style="--j:0">CTR</li>
+              <li style="--j:1">TJSL</li>
+              <li style="--j:2">LIQUID</li>
+              <li style="--j:3">Neraca Sampah</li>
+            </ul>
+          </li>
+          <li class="angka-butir">
+            <p class="angka-besar">3</p>
+            <p class="angka-ket">perusahaan tempat saya bekerja sebagai developer</p>
+            <ol class="rute">
+              <li><span class="mono">2019</span>Karawang</li>
+              <li><span class="mono">2020</span>Bekasi</li>
+              <li><span class="mono">2023</span>Jakarta</li>
+            </ol>
+          </li>
+        </ul>
+
+        <div class="profil-bawah">
+          <div class="profil-bio">
+            <p>Di aplikasi kantor, yang paling sering saya bangun adalah persetujuan berjenjang, notifikasi email, PDF bertanda tangan elektronik, login dengan akun kantor (LDAP/Active Directory), dan dashboard pemantauan.</p>
+            <p>Beberapa proyek saya kerjakan sendiri dari awal, sisanya bersama tim. Saya tinggal di Karawang.</p>
+          </div>
+        </div>
+
+        <!-- Cara saya memakai AI: satu kartu tugas melewati empat kolom, seperti dokumen di aplikasi approval. -->
+        <div class="cara">
+          <div class="cara-kepala">
+            <h3 class="cara-judul">Cara saya memakai AI</h3>
+            <p class="cara-lede">Saya memakai Claude Code setiap hari, dan sebelas dari dua belas sistem di halaman ini ikut dikerjakan dengannya. Kode dari agen tetap saya baca dan uji sebelum di-commit, sama seperti kode yang saya tulis sendiri.</p>
+          </div>
+          <div class="papan-cara" data-papan-cara>
+            <ol class="cara-kolom">
+              <li><span class="cara-no mono">01</span><b>Rencana</b><p>Tugas saya pecah dan tulis dulu sebelum ada kode.</p><span class="cara-slot"></span></li>
+              <li><span class="cara-no mono">02</span><b>Aturan proyek</b><p>Kebiasaan tim dan batasannya saya tulis di CLAUDE.md atau AGENTS.md, supaya agen tidak menebak-nebak.</p><span class="cara-slot"></span></li>
+              <li><span class="cara-no mono">03</span><b>Dikerjakan agen</b><p>Agen menyelesaikan satu tugas dulu, baru pindah ke tugas berikutnya.</p><span class="cara-slot"></span></li>
+              <li><span class="cara-no mono">04</span><b>Ditinjau &amp; diuji</b><p>Saya membaca perubahannya dan menjalankan test sebelum commit.</p>
+                <span class="cara-slot cara-slot--akhir">
+                  <span class="kartu-tugas" data-kartu-tugas aria-hidden="true">
+                    <span class="kt-kepala mono"><span>Tugas</span><span class="kt-status l-muncul" data-l="4">Disetujui</span></span>
+                    <span class="kt-tanda mono l-cek" data-l="1">rencana.md</span>
+                    <span class="kt-tanda mono l-cek" data-l="2">CLAUDE.md</span>
+                    <span class="kt-tanda mono l-cek" data-l="3">perubahan siap</span>
+                    <span class="kt-tanda mono l-cek" data-l="4">test lulus</span>
+                    <span class="paraf kt-paraf l-gores" data-l="4">AM</span>
+                  </span>
+                </span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Layanan ============ -->
+    <!-- Baris bergaris seperti riwayat, bukan kartu. Setiap layanan menunjuk ke sistem di halaman ini sebagai contoh. -->
+    <section class="layanan permukaan-terang" id="layanan" aria-labelledby="layanan-judul">
+      <div class="wadah">
+        <h2 class="judul-bagian" id="layanan-judul">Pekerjaan yang saya terima.</h2>
+        <ul class="layanan-daftar bagi">
+          <li class="ly">
+            <h3 class="ly-judul">Website dan toko online</h3>
+            <div class="ly-isi">
+              <p class="ly-masalah">Isi situs harus menunggu developer setiap kali diganti, atau pesanan online masih dicek satu per satu.</p>
+              <p>Saya membuat situs dengan CMS supaya isinya bisa Anda ubah sendiri, serta toko dan pemesanan online yang menerima pembayaran dan terhubung ke data barang.</p>
+              <p class="ly-contoh mono"><span>Contoh</span><a href="#s-06">06 e-PPID</a><a href="#s-09">09 Tiket Kapal</a><a href="#s-10">10 Articoleder</a></p>
+            </div>
+          </li>
+          <li class="ly">
+            <h3 class="ly-judul">Aplikasi pengajuan dan persetujuan</h3>
+            <div class="ly-isi">
+              <p class="ly-masalah">Pengajuan berpindah lewat kertas, email, dan chat, sehingga sulit tahu sudah sampai di meja siapa.</p>
+              <p>Saya membuat aplikasinya: persetujuan berjenjang, login dengan akun kantor, PDF bertanda tangan elektronik, dan laporan Excel. Setiap langkah tercatat, jadi posisi pengajuan bisa dicek tanpa bertanya.</p>
+              <p class="ly-contoh mono"><span>Contoh</span><a href="#s-01">01 CTR</a><a href="#s-02">02 TJSL</a><a href="#s-04">04 Neraca Sampah</a><a href="#s-05">05 SISDA ON 2.0</a></p>
+            </div>
+          </li>
+          <li class="ly">
+            <h3 class="ly-judul">Kasir, stok, dan back office usaha</h3>
+            <div class="ly-isi">
+              <p class="ly-masalah">Transaksi, stok, dan kas masih dicatat di buku atau file Excel yang <span class="utuh">berbeda-beda</span>.</p>
+              <p>Saya membuat aplikasi kasir dan back office yang mencatat order, stok, dan kas di satu tempat, termasuk laporan laba rugi. Aplikasinya juga bisa dibuka untuk banyak usaha dengan paket langganan, seperti Laundry SaaS.</p>
+              <p class="ly-contoh mono"><span>Contoh</span><a href="#s-08">08 Laundry</a><a href="#s-10">10 Articoleder</a><a href="#s-11">11 Level Four</a></p>
+            </div>
+          </li>
+          <li class="ly">
+            <h3 class="ly-judul">API dan backend untuk aplikasi mobile</h3>
+            <div class="ly-isi">
+              <p class="ly-masalah">Aplikasi Android atau iOS butuh server untuk data, login, dan notifikasi.</p>
+              <p>Saya membangun REST API dan backend-nya, lalu bekerja bersama tim yang membuat aplikasi Flutter atau Ionic-nya.</p>
+              <p class="ly-contoh mono"><span>Contoh</span><a href="#s-03">03 LIQUID IP</a><a href="#s-05">05 SISDA ON 2.0</a><a href="#s-10">10 Articoleder</a></p>
+            </div>
+          </li>
+          <li class="ly">
+            <h3 class="ly-judul">Integrasi pembayaran dan sistem lain</h3>
+            <div class="ly-isi">
+              <p class="ly-masalah">Pembayaran dicek manual, atau data yang sama diketik ulang di beberapa sistem.</p>
+              <p>Saya menghubungkan aplikasi ke Midtrans, Xendit, atau Tripay, ke login akun kantor lewat LDAP/Active Directory, ke data kepegawaian, dan ke layanan seperti OCR KTP.</p>
+              <p class="ly-contoh mono"><span>Contoh</span><a href="#s-04">04 Neraca Sampah</a><a href="#s-08">08 Laundry</a><a href="#s-09">09 Tiket Kapal</a><a href="#s-12">12 SMKarier</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Sistem ============ -->
+    <section class="sistem" id="sistem" aria-labelledby="sistem-judul">
+      <div class="sistem-pln permukaan-gelap">
+        <div class="wadah sistem-kepala">
+          <h2 class="judul-bagian" id="sistem-judul">Ada yang untuk approval di PLN, ada juga untuk kasir laundry dan gerbang kapal.</h2>
+          <p class="sistem-catatan">Semuanya ada dua belas. Empat di antaranya aplikasi internal PLN Indonesia Power, jadi yang tampil di sini gambaran alurnya, bukan tangkapan layar. Delapan lainnya untuk instansi pemerintah, perusahaan, dan usaha, termasuk SMKarier yang saya dirikan bersama.</p>
+          <p class="sistem-grup mono">01—04 · Untuk PLN Indonesia Power · 2023—2026</p>
+        </div>
+
+        <!-- Kartu besar menempel dan menumpuk saat digulir (layar lebar). -->
+        <ol class="tumpukan wadah">
+          <li class="tumpuk" id="s-01" style="--i:0">
+            <article class="kartu kartu-besar" aria-labelledby="s-01-judul">
+              <p class="kb-kepala mono"><span>No. 01 · CTR</span><span>Aplikasi internal · PLN Indonesia Power</span></p>
+              <div class="kb-isi">
+                <div class="kb-teks">
+                  <h3 class="kb-judul" id="s-01-judul">CTR — Compliance to Regulation</h3>
+                  <p>Pengajuan kepatuhan regulasi diperiksa berjenjang: atasan, Manager Compliance, lalu VP. Kalau ada yang kurang, pengajuan dikembalikan untuk direvisi, dan setiap langkahnya tercatat. Yang sudah disetujui jadi PDF bertanda tangan elektronik, dengan notifikasi lewat email.</p>
+                  <ul class="chip-stack mono"><li>Laravel 10</li><li>Filament</li><li>PostgreSQL</li><li>LDAP</li><li>PDF</li><li>E-Sign</li></ul>
+                  <p class="balik-tautan"><a href="karya/ctr/">Baca studi kasus</a></p>
+                </div>
+                <figure class="alur alur--ctr" data-alur="ctr" data-maks="8" aria-hidden="true">
+                  <div class="alur-kepala"><span>CTR · pengajuan</span><span class="lencana lencana--cap l-muncul" data-l="7">Ditandatangani</span></div>
+                  <ol class="langkah">
+                    <li class="l-cek" data-l="1">Pengajuan compliance</li>
+                    <li class="l-cek" data-l="2">Approval bertingkat</li>
+                    <li class="l-cek" data-l="3">Review Manager Compliance</li>
+                    <li class="l-cek" data-l="4">Revisi &amp; histori proses</li>
+                    <li class="l-cek" data-l="5">Tanda tangan pemrakarsa</li>
+                    <li class="l-cek" data-l="6">PDF &amp; notifikasi email</li>
+                  </ol>
+                  <div class="ttd"><span>Ditandatangani secara elektronik</span><span class="paraf l-gores" data-l="5">AM</span></div>
+                  <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                </figure>
+              </div>
+            </article>
+          </li>
+
+          <li class="tumpuk" id="s-02" style="--i:1">
+            <article class="kartu kartu-besar" aria-labelledby="s-02-judul">
+              <p class="kb-kepala mono"><span>No. 02 · TJSL</span><span>Aplikasi internal · PLN Indonesia Power</span></p>
+              <div class="kb-isi">
+                <div class="kb-teks">
+                  <h3 class="kb-judul" id="s-02-judul">TJSL — Tanggung Jawab Sosial dan Lingkungan</h3>
+                  <p>Program CSR direncanakan, disetujui, lalu realisasinya dicatat bersama invoice. Dashboard-nya membandingkan anggaran dan realisasi tiap unit, dan laporannya bisa diekspor ke Excel atau PDF.</p>
+                  <ul class="chip-stack mono"><li>Laravel 12</li><li>Filament</li><li>PostgreSQL</li><li>LDAP</li><li>Pest</li><li>Docker</li><li>GitLab CI</li></ul>
+                </div>
+                <figure class="alur alur--tjsl" data-alur="tjsl" data-maks="6" aria-hidden="true">
+                  <div class="alur-kepala"><span>TJSL · anggaran per unit</span><span class="legenda"><i class="rencana"></i>Anggaran <i class="realisasi"></i>Realisasi</span></div>
+                  <div class="batang">
+                    <div class="l-tumbuh" data-l="1" style="--r:.86;--x:.62"><span></span><span></span><small>Unit 1</small></div>
+                    <div class="l-tumbuh" data-l="2" style="--r:.64;--x:.58"><span></span><span></span><small>Unit 2</small></div>
+                    <div class="l-tumbuh" data-l="3" style="--r:.95;--x:.71"><span></span><span></span><small>Unit 3</small></div>
+                    <div class="l-tumbuh" data-l="4" style="--r:.52;--x:.3"><span></span><span></span><small>Unit 4</small></div>
+                    <div class="l-tumbuh" data-l="5" style="--r:.74;--x:.66"><span></span><span></span><small>Unit 5</small></div>
+                  </div>
+                  <figcaption>Ilustrasi alur, bukan tangkapan layar · data contoh</figcaption>
+                </figure>
+              </div>
+            </article>
+          </li>
+
+          <li class="tumpuk" id="s-03" style="--i:2">
+            <article class="kartu kartu-besar" aria-labelledby="s-03-judul">
+              <p class="kb-kepala mono"><span>No. 03 · LIQUID IP</span><span>Feedback untuk pimpinan · PLN Indonesia Power</span></p>
+              <div class="kb-isi">
+                <div class="kb-teks">
+                  <h3 class="kb-judul" id="s-03-judul">LIQUID IP</h3>
+                  <p>Karyawan memberi feedback untuk atasannya, lalu feedback itu dipilah menurut kategori dan sentimen. Yang perlu ditindaklanjuti menjadi bahan Smart Plan, rencana perbaikan dari atasan yang bersangkutan. Saya juga membuat modul Liquid di aplikasi mobile IPKU (Ionic) beserta endpoint-nya di API Express, supaya atasan bisa membaca feedback dan menyusun Smart Plan dari ponsel.</p>
+                  <ul class="chip-stack mono"><li>Laravel 12</li><li>Filament</li><li>Livewire</li><li>PostgreSQL</li><li>LDAP</li><li>Express</li><li>Ionic</li><li>GitLab CI</li></ul>
+                </div>
+                <figure class="alur alur--liquid" data-alur="liquid" data-maks="6" aria-hidden="true">
+                  <div class="alur-kepala"><span>LIQUID IP · feedback masuk</span><span class="lencana">Analisis sentimen</span></div>
+                  <div class="baki3">
+                    <div class="baki"><span>Positif</span><i class="l-jatuh" data-l="1"></i><i class="l-jatuh" data-l="4"></i></div>
+                    <div class="baki"><span>Negatif</span><i class="l-jatuh" data-l="2"></i></div>
+                    <div class="baki baki--perlu"><span>Perlu resolusi</span><i class="l-jatuh" data-l="3"></i></div>
+                  </div>
+                  <p class="alur-hasil l-muncul" data-l="5">Smart Plan disusun</p>
+                  <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                </figure>
+              </div>
+            </article>
+          </li>
+
+          <li class="tumpuk" id="s-04" style="--i:3">
+            <article class="kartu kartu-besar" aria-labelledby="s-04-judul">
+              <p class="kb-kepala mono"><span>No. 04 · Neraca Sampah</span><span>Aplikasi internal · PLN Indonesia Power</span></p>
+              <div class="kb-isi">
+                <div class="kb-teks">
+                  <h3 class="kb-judul" id="s-04-judul">Neraca Sampah — Waste Management</h3>
+                  <p>Unit pembangkit mencatat timbulan sampah setiap hari per area, dan catatan itu harus disetujui atasan langsung yang dicari otomatis dari data kepegawaian. Sampahnya lalu dialokasikan ke reuse, recycle, atau residu, diangkut ke mitra atau TPA, dan masuk ke neraca bulanan. Dashboard-nya menunjukkan recovery rate, dan neracanya bisa diunduh sebagai Excel, termasuk dokumen Neraca PROPER.</p>
+                  <ul class="chip-stack mono"><li>Next.js 16</li><li>Lumen 10</li><li>TypeScript</li><li>PostgreSQL</li><li>LDAP</li><li>Excel</li><li>Docker</li></ul>
+                </div>
+                <figure class="alur alur--neraca" data-alur="neraca" data-maks="6" aria-hidden="true">
+                  <div class="alur-kepala"><span>Neraca · Oktober 2026</span><span class="lencana lencana--cap l-muncul" data-l="6">Recovery Rate 81%</span></div>
+                  <div class="timbang">
+                    <span class="timbang-lengan"></span>
+                    <div class="piring">
+                      <ul class="piring-isi">
+                        <li class="l-jatuh" data-l="1">Organik <b>612,4</b></li>
+                        <li class="l-jatuh" data-l="2">Anorganik <b>388,1</b></li>
+                        <li class="l-jatuh" data-l="3">Residu <b>241,5</b></li>
+                      </ul>
+                      <p class="piring-ket">Timbulan<b class="l-muncul" data-l="3">1.242,0 kg</b></p>
+                    </div>
+                    <div class="piring piring--kanan">
+                      <ul class="piring-isi">
+                        <li class="l-jatuh terkelola" data-l="4">Terkelola <b>1.006,0</b></li>
+                        <li class="l-jatuh sisa" data-l="5">Sisa Deposit <b>236,0</b></li>
+                      </ul>
+                      <p class="piring-ket">Pengelolaan<b class="l-muncul" data-l="5">1.242,0 kg</b></p>
+                    </div>
+                  </div>
+                  <figcaption>Ilustrasi alur, bukan tangkapan layar · data contoh</figcaption>
+                </figure>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+
+      <div class="sistem-lain permukaan-terang">
+        <div class="wadah">
+          <h3 class="lain-judul"><span class="mono">05—12</span>Di luar PLN</h3>
+
+          <ol class="grid-kartu bagi">
+            <!-- 05 -->
+            <li class="sel sel--7 sel--penuh-tablet" id="s-05">
+              <article class="balik" data-balik aria-labelledby="s-05-judul">
+                <div class="sisi sisi--depan">
+                  <p class="kb-kepala mono"><span>No. 05</span><span>2026</span></p>
+                  <div class="sisi-isi">
+                    <h4 class="balik-judul" id="s-05-judul">SISDA ON 2.0</h4>
+                    <p class="balik-jenis">Arsip digital surat · Polda Metro Jaya</p>
+                    <figure class="alur alur--sisda" data-alur="sisda" data-maks="5" aria-hidden="true">
+                      <div class="alur-kepala"><span>Surat masuk · posisi surat</span><span class="lencana lencana--cap l-muncul" data-l="4">Diarsipkan</span></div>
+                      <div class="lacak">
+                        <span class="lacak-jalur"><b class="pemindah">Surat</b></span>
+                        <ol class="lacak-titik">
+                          <li class="l-titik" data-l="1">Diterima</li>
+                          <li class="l-titik" data-l="2">Disposisi</li>
+                          <li class="l-titik" data-l="3">Di unit</li>
+                          <li class="l-titik" data-l="4">Diarsipkan</li>
+                        </ol>
+                      </div>
+                      <ul class="alur-chip"><li class="l-muncul" data-l="1">Penomoran otomatis</li><li class="l-muncul" data-l="2">Lampiran hasil scan</li><li class="l-muncul" data-l="4">Audit log</li></ul>
+                      <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                    </figure>
+                  </div>
+                  <button class="tombol-balik" type="button" aria-expanded="false" aria-controls="s-05-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2M12 14v2M12 8v2M12 2v2"/></svg>Lihat detail</button>
+                </div>
+                <div class="sisi sisi--belakang" id="s-05-detail">
+                  <p class="kb-kepala mono"><span>No. 05 · SISDA ON 2.0</span><span>Detail</span></p>
+                  <div class="sisi-isi">
+                    <p class="balik-peran"><span class="mono">Masalah</span>Arsip surat lamanya dibuat dengan Visual FoxPro, dan datanya harus tetap terbawa ke sistem baru.</p>
+                    <p class="balik-deskripsi">Saya membuat REST API untuk aplikasi Flutter di desktop dan ponsel: surat diberi nomor otomatis, didisposisikan, posisinya bisa dilacak, dan hasil scan-nya ikut tersimpan. Laporannya diekspor ke PDF atau CSV, dan aplikasi Windows-nya bisa memperbarui diri lewat CMS rilis.</p>
+                    <p class="balik-peran"><span class="mono">Peran</span>Backend-nya saya bangun sendiri dari nol, memakai data lama yang diimpor dari FoxPro.</p>
+                    <ul class="chip-stack mono"><li>Laravel 13</li><li>Sanctum</li><li>REST API</li><li>MySQL</li><li>Docker</li></ul>
+                  </div>
+                  <button class="tombol-balik" type="button" data-kembali>Kembali ke depan</button>
+                </div>
+              </article>
+            </li>
+
+            <!-- 06 -->
+            <li class="sel sel--5" id="s-06">
+              <article class="balik" data-balik aria-labelledby="s-06-judul">
+                <div class="sisi sisi--depan">
+                  <p class="kb-kepala mono"><span>No. 06</span><span>2026</span></p>
+                  <div class="sisi-isi">
+                    <h4 class="balik-judul" id="s-06-judul">e-PPID Kementerian Investasi/BKPM</h4>
+                    <p class="balik-jenis">Portal informasi publik · Kementerian Investasi/BKPM</p>
+                    <figure class="alur alur--pipa" data-alur="pipa" data-maks="5" aria-hidden="true">
+                      <div class="alur-kepala"><span>Pipeline GitLab · production</span><span class="lencana lencana--cap l-muncul" data-l="4">Berhasil</span></div>
+                      <ol class="pipa">
+                        <li class="l-tahap" data-l="1"><i></i>build</li>
+                        <li class="l-tahap" data-l="2"><i></i>migrate</li>
+                        <li class="l-tahap" data-l="3"><i></i>smoke check</li>
+                      </ol>
+                      <ul class="alur-chip"><li class="l-muncul" data-l="1">Image Docker</li><li class="l-muncul" data-l="2">Deploy manual</li><li class="l-muncul" data-l="3">Health check</li></ul>
+                      <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                    </figure>
+                  </div>
+                  <button class="tombol-balik" type="button" aria-expanded="false" aria-controls="s-06-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2M12 14v2M12 8v2M12 2v2"/></svg>Lihat detail</button>
+                </div>
+                <div class="sisi sisi--belakang" id="s-06-detail">
+                  <p class="kb-kepala mono"><span>No. 06 · e-PPID</span><span>Detail</span></p>
+                  <div class="sisi-isi">
+                    <p class="balik-deskripsi">Situs resmi PPID Kementerian Investasi/BKPM. Masyarakat bisa mengajukan permohonan informasi atau keberatan, lalu petugas memprosesnya lewat inbox berjenjang sampai selesai. Isi situsnya dikelola lewat CMS, dan kunjungannya dipantau di dashboard Google Analytics.</p>
+                    <p class="balik-peran"><span class="mono">Peran</span>Saya masuk tim pengembangnya Juli 2026. Tugas utama saya memindahkan layanan e-PPID dari Express ke Laravel, lalu mengurus CI/CD GitLab, Docker, dan infrastrukturnya.</p>
+                    <ul class="chip-stack mono"><li>Laravel 12</li><li>PostgreSQL</li><li>Tailwind</li><li>Docker</li><li>GitLab CI</li></ul>
+                    <p class="balik-tautan"><a href="https://ppid.bkpm.go.id" target="_blank" rel="noreferrer">ppid.bkpm.go.id<span class="sr-only"> (membuka tab baru)</span></a></p>
+                  </div>
+                  <button class="tombol-balik" type="button" data-kembali>Kembali ke depan</button>
+                </div>
+              </article>
+            </li>
+
+            <!-- 07 -->
+            <li class="sel sel--4" id="s-07">
+              <article class="balik" data-balik aria-labelledby="s-07-judul">
+                <div class="sisi sisi--depan">
+                  <p class="kb-kepala mono"><span>No. 07</span><span>2026</span></p>
+                  <div class="sisi-isi">
+                    <h4 class="balik-judul" id="s-07-judul">ALVA Supplier Quality Portal</h4>
+                    <p class="balik-jenis">Portal kualitas pemasok · PT Electra Mobilitas Indonesia</p>
+                    <figure class="alur alur--alva" data-alur="alva" data-maks="7" aria-hidden="true">
+                      <div class="alur-kepala"><span class="bahasa"><b data-bhs="id" class="aktif">ID</b><b data-bhs="en">EN</b><b data-bhs="zh" lang="zh">中文</b></span><span class="lencana lencana--cap l-muncul" data-l="6">Terkunci</span></div>
+                      <p class="alva-judul" data-teks>Audit pemasok</p>
+                      <ul class="cek">
+                        <li class="l-cek" data-l="4">Login dua faktor (TOTP)</li>
+                        <li class="l-cek" data-l="5">File dipindai antivirus</li>
+                        <li class="l-cek cek--kunci" data-l="6">Checklist audit terkunci<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="gembok" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></li>
+                      </ul>
+                      <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                    </figure>
+                  </div>
+                  <button class="tombol-balik" type="button" aria-expanded="false" aria-controls="s-07-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2M12 14v2M12 8v2M12 2v2"/></svg>Lihat detail</button>
+                </div>
+                <div class="sisi sisi--belakang" id="s-07-detail">
+                  <p class="kb-kepala mono"><span>No. 07 · ALVA</span><span>Detail</span></p>
+                  <div class="sisi-isi">
+                    <p class="balik-deskripsi">Portal tempat ALVA mengaudit dan mengelola kualitas pemasoknya. Audit memakai checklist yang dikunci, alur SPPR bisa diekspor ke PDF, dan master data menyimpan riwayat versinya. Pengguna diundang sesuai perannya, login memakai kode dua faktor (TOTP), file yang diunggah dipindai antivirus, dan tampilannya tersedia dalam bahasa Indonesia, Inggris, dan Mandarin.</p>
+                    <p class="balik-peran"><span class="mono">Peran</span>Saya mengerjakannya bersama tim PT Majapahit Teknologi Nusantara, di backend Go dan frontend React.</p>
+                    <ul class="chip-stack mono"><li>Go</li><li>Echo</li><li>PostgreSQL</li><li>Redis</li><li>React</li><li>TypeScript</li></ul>
+                  </div>
+                  <button class="tombol-balik" type="button" data-kembali>Kembali ke depan</button>
+                </div>
+              </article>
+            </li>
+
+            <!-- 08 -->
+            <li class="sel sel--4" id="s-08">
+              <article class="balik" data-balik aria-labelledby="s-08-judul">
+                <div class="sisi sisi--depan">
+                  <p class="kb-kepala mono"><span>No. 08</span><span>2025—2026</span></p>
+                  <div class="sisi-isi">
+                    <h4 class="balik-judul" id="s-08-judul">Laundry POS &amp; Laundry SaaS</h4>
+                    <p class="balik-jenis">Kasir laundry, lalu SaaS · Usaha laundry</p>
+                    <p class="balik-tautan"><a href="karya/laundry/">Baca studi kasus</a></p>
+                    <figure class="alur alur--laundry" data-alur="laundry" data-maks="6" aria-hidden="true">
+                      <div class="alur-kepala"><span>Dari satu usaha</span><span class="lencana l-muncul" data-l="4">Multi-tenant</span></div>
+                      <div class="toko-tumpuk">
+                        <div class="toko toko--3 l-lipat" data-l="4"><b>Usaha 3</b><span>Paket bulanan</span></div>
+                        <div class="toko toko--2 l-lipat" data-l="3"><b>Usaha 2</b><span>Paket bulanan</span></div>
+                        <div class="toko toko--1"><b>Usaha 1</b><span>POS · per kg / per potong</span>
+                          <span class="toko-chip"><em class="l-muncul" data-l="1">Bayar sebagian</em><em class="l-muncul" data-l="2">Struk thermal</em></span>
+                        </div>
+                      </div>
+                      <p class="alur-hasil l-muncul" data-l="5">Midtrans · Xendit · Tripay</p>
+                      <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                    </figure>
+                  </div>
+                  <button class="tombol-balik" type="button" aria-expanded="false" aria-controls="s-08-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2M12 14v2M12 8v2M12 2v2"/></svg>Lihat detail</button>
+                </div>
+                <div class="sisi sisi--belakang" id="s-08-detail">
+                  <p class="kb-kepala mono"><span>No. 08 · Laundry</span><span>Detail</span></p>
+                  <div class="sisi-isi">
+                    <p class="balik-deskripsi">Awalnya kasir dan back office untuk satu usaha laundry: harga per kg atau per potong, bayar sebagian, struk printer thermal, dan laporan laba rugi. Belakangan saya ubah menjadi SaaS, jadi pemilik laundry lain bisa mendaftar, membuka toko sendiri, dan membayar paket bulanan lewat Midtrans, Xendit, atau Tripay.</p>
+                    <p class="balik-peran"><span class="mono">Peran</span>Semuanya saya kerjakan sendiri, termasuk versi SaaS-nya.</p>
+                    <ul class="chip-stack mono"><li>Laravel 12</li><li>Filament</li><li>Livewire</li><li>MySQL</li><li>Pest</li><li>Midtrans</li><li>Xendit</li><li>Tripay</li></ul>
+                  </div>
+                  <button class="tombol-balik" type="button" data-kembali>Kembali ke depan</button>
+                </div>
+              </article>
+            </li>
+
+            <!-- 09 -->
+            <li class="sel sel--4" id="s-09">
+              <article class="balik" data-balik aria-labelledby="s-09-judul">
+                <div class="sisi sisi--depan">
+                  <p class="kb-kepala mono"><span>No. 09</span><span>2026</span></p>
+                  <div class="sisi-isi">
+                    <h4 class="balik-judul" id="s-09-judul">Tiket Kapal OK Pulau Seribu</h4>
+                    <p class="balik-jenis">Tiket kapal online · PT Samudra Sumber Artha</p>
+                    <figure class="alur alur--tiket" data-alur="tiket" data-maks="5" aria-hidden="true">
+                      <div class="alur-kepala"><span>Gerbang · pindai QR</span><span class="lencana l-muncul" data-l="4">Pindah jadwal</span></div>
+                      <div class="tiket">
+                        <div class="tiket-utama">
+                          <span class="tiket-label">Kepulauan Seribu</span>
+                          <b>Penumpang warga pulau</b>
+                          <span>Harga khusus</span>
+                          <span class="tiket-label">Booking offline</span>
+                        </div>
+                        <div class="tiket-sobek l-sobek" data-l="3">
+                          <span class="qr">
+                            <svg viewBox="0 0 25 25" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM18 0h7v7h-7zM19 1v5h5V1zM20 2h3v3h-3zM0 18h7v7H0zM1 19v5h5v-5zM2 20h3v3H2z"/><path d="M9 0h2v1H9zM12 1h1v2h-1zM9 3h1v2H9zM14 2h2v1h-2zM10 6h3v1h-3zM15 5h1v3h-1zM8 8h2v1H8zM11 9h3v1h-3zM0 9h2v1H0zM3 10h3v1H3zM17 9h2v2h-2zM21 8h1v3h-1zM23 10h2v1h-2zM9 11h1v3H9zM12 12h2v2h-2zM16 12h3v1h-3zM1 12h1v2H1zM4 13h2v1H4zM20 13h1v2h-1zM22 14h3v1h-3zM10 15h2v1h-2zM14 15h1v3h-1zM17 16h2v2h-2zM9 18h3v1H9zM13 19h1v2h-1zM16 20h3v1h-3zM20 18h2v2h-2zM23 21h2v1h-2zM9 21h2v2H9zM12 23h4v1h-4zM18 22h2v3h-2zM22 23h1v2h-1z"/></svg>
+                            <span class="pindai"></span>
+                          </span>
+                          <span class="tiket-lolos l-muncul" data-l="3">Lolos gerbang</span>
+                        </div>
+                      </div>
+                      <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                    </figure>
+                  </div>
+                  <button class="tombol-balik" type="button" aria-expanded="false" aria-controls="s-09-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2M12 14v2M12 8v2M12 2v2"/></svg>Lihat detail</button>
+                </div>
+                <div class="sisi sisi--belakang" id="s-09-detail">
+                  <p class="kb-kepala mono"><span>No. 09 · Tiket Kapal</span><span>Detail</span></p>
+                  <div class="sisi-isi">
+                    <p class="balik-deskripsi">Pemesanan tiket kapal tradisional ke Kepulauan Seribu. Penumpang membayar lewat Xendit, warga pulau mendapat harga khusus lewat booking offline di pulaunya, dan tiket dipindai di gerbang. Petugas bisa memindahkan jadwal penumpang dan membuat laporan manifest.</p>
+                    <p class="balik-peran"><span class="mono">Peran</span>Saya meneruskan aplikasi yang sudah berjalan: mengamankan QR tiket, memperbaiki menu transfer penumpang, dan menambah fitur pindah tanggal.</p>
+                    <p class="balik-peran"><span class="mono">Hasil</span>Timeout 504 dan CPU yang mentok 100% pada tabel booking berisi sekitar 310 ribu baris sudah saya bereskan.</p>
+                    <ul class="chip-stack mono"><li>Laravel</li><li>MySQL</li><li>Xendit</li><li>QR code</li></ul>
+                  </div>
+                  <button class="tombol-balik" type="button" data-kembali>Kembali ke depan</button>
+                </div>
+              </article>
+            </li>
+
+            <!-- 10 -->
+            <li class="sel sel--5" id="s-10">
+              <article class="balik" data-balik aria-labelledby="s-10-judul">
+                <div class="sisi sisi--depan">
+                  <p class="kb-kepala mono"><span>No. 10</span><span>2024—2026</span></p>
+                  <div class="sisi-isi">
+                    <h4 class="balik-judul" id="s-10-judul">Articoleder</h4>
+                    <p class="balik-jenis">Kanal online &amp; MIS · Articoleder</p>
+                    <figure class="alur alur--member" data-alur="member" data-maks="6" aria-hidden="true">
+                      <div class="alur-kepala"><span>Member · naik tingkat</span><span class="lencana l-muncul" data-l="1">Sinkron tiap 5 menit</span></div>
+                      <div class="member">
+                        <div class="mkartu mkartu--platinum"><b>Platinum</b><span>Member · cashback</span></div>
+                        <div class="mkartu mkartu--silver l-naik" data-l="4"><b>Silver</b><span>Member</span></div>
+                        <div class="mkartu mkartu--reguler l-naik" data-l="2"><b>Reguler</b><span>Member</span></div>
+                      </div>
+                      <ul class="alur-chip"><li class="l-muncul" data-l="5">Cashback masuk dompet</li><li class="l-muncul" data-l="5">Push notification</li></ul>
+                      <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                    </figure>
+                  </div>
+                  <button class="tombol-balik" type="button" aria-expanded="false" aria-controls="s-10-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2M12 14v2M12 8v2M12 2v2"/></svg>Lihat detail</button>
+                </div>
+                <div class="sisi sisi--belakang" id="s-10-detail">
+                  <p class="kb-kepala mono"><span>No. 10 · Articoleder</span><span>Detail</span></p>
+                  <div class="sisi-isi">
+                    <p class="balik-deskripsi">Dua aplikasi yang saling terhubung. Kanal online menangani keranjang, checkout, dan member Reguler, Silver, Platinum yang mendapat cashback ke dompet, dengan push notification lewat Firebase. MIS internal dipakai untuk kasir, stok, pemasok, komisi sales, dan laporan. Katalog dari MIS masuk ke kanal online setiap lima menit.</p>
+                    <p class="balik-peran"><span class="mono">Peran</span>Saya membangun kanal online dan API-nya, lalu ikut mengembangkan MIS mulai 2026.</p>
+                    <ul class="chip-stack mono"><li>Laravel</li><li>Filament</li><li>MySQL</li><li>REST API</li><li>Firebase</li></ul>
+                  </div>
+                  <button class="tombol-balik" type="button" data-kembali>Kembali ke depan</button>
+                </div>
+              </article>
+            </li>
+
+            <!-- 11 -->
+            <li class="sel sel--7" id="s-11">
+              <article class="balik" data-balik aria-labelledby="s-11-judul">
+                <div class="sisi sisi--depan">
+                  <p class="kb-kepala mono"><span>No. 11</span><span>2023—2026</span></p>
+                  <div class="sisi-isi">
+                    <h4 class="balik-judul" id="s-11-judul">Level Four</h4>
+                    <p class="balik-jenis">Back office konveksi · Level Four</p>
+                    <figure class="alur alur--produksi" data-alur="produksi" data-maks="6" aria-hidden="true">
+                      <div class="alur-kepala"><span>Alur produksi per metode</span><span class="lencana lencana--cap l-muncul" data-l="4">Masuk pengiriman</span></div>
+                      <ul class="metode"><li>Bordir</li><li class="aktif">DTF</li><li>Polyflex</li><li>Sublim</li></ul>
+                      <div class="papan3 papan3--produksi">
+                        <div class="kol"><span>DTF</span><i></i></div>
+                        <div class="kol"><span>Packing</span><i></i></div>
+                        <div class="kol"><span>Pengiriman</span><i></i></div>
+                        <b class="pemindah">Order kaos tim</b>
+                      </div>
+                      <p class="alur-hasil l-muncul" data-l="5">Pelanggan melacak invoice</p>
+                      <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                    </figure>
+                  </div>
+                  <button class="tombol-balik" type="button" aria-expanded="false" aria-controls="s-11-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2M12 14v2M12 8v2M12 2v2"/></svg>Lihat detail</button>
+                </div>
+                <div class="sisi sisi--belakang" id="s-11-detail">
+                  <p class="kb-kepala mono"><span>No. 11 · Level Four</span><span>Detail</span></p>
+                  <div class="sisi-isi">
+                    <p class="balik-deskripsi">Back office untuk usaha sablon dan konveksi custom. Setiap order dicatat dari invoice dan desainnya, lalu diikuti di tiap tahap produksi sesuai metodenya (bordir, DTF, polyflex, atau sublim) sampai packing dan pengiriman. Stok pakaian dan kas masuk ikut tercatat, reseller bisa mendapat invoice dengan logonya sendiri, dan pelanggan bisa melacak invoice-nya.</p>
+                    <p class="balik-peran"><span class="mono">Peran</span>Proyek pribadi. Saya yang membangun dan merawatnya sendiri.</p>
+                    <ul class="chip-stack mono"><li>Laravel 10</li><li>Filament</li><li>Livewire</li><li>MySQL</li></ul>
+                  </div>
+                  <button class="tombol-balik" type="button" data-kembali>Kembali ke depan</button>
+                </div>
+              </article>
+            </li>
+
+            <!-- 12: selebar grid dan tidak dibalik; teks di kiri, ilustrasi di kanan seperti kartu besar -->
+            <li class="sel sel--penuh" id="s-12">
+              <article class="kartu kartu-lebar" aria-labelledby="s-12-judul">
+                <p class="kb-kepala mono"><span>No. 12 · SMKarier</span><span>2025—2026</span></p>
+                <div class="kb-isi">
+                  <div class="kb-teks">
+                    <h4 class="kb-judul" id="s-12-judul">SMKarier</h4>
+                    <p class="balik-jenis">Platform karier vokasi · PT SMKarier Inovasi Digital</p>
+                    <p class="balik-deskripsi">Tempat lulusan SMK dan vokasi mencari kerja yang sesuai jurusannya. Mereka bisa membuat CV, melamar, lalu memantau status lamarannya. Perusahaan menyaring pelamar dengan tahap rekrutmennya sendiri, BKK sekolah menyalurkan alumninya, LPK menjual kelas pelatihan dengan pembayaran lewat Midtrans, dan agency mengelola kandidat binaannya.</p>
+                    <p class="balik-peran"><span class="mono">Peran</span>CTO &amp; Co-Founder. Bersama tim kecil, saya merancang arsitekturnya dan menulis sebagian besar kodenya: aplikasi publik dengan Laravel dan Livewire, CMS dengan Go, dan layanan OCR KTP dengan FastAPI, termasuk CI/CD dan rilisnya.</p>
+                    <ul class="chip-stack mono"><li>Laravel 13</li><li>Livewire</li><li>Go</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Midtrans</li><li>Docker</li></ul>
+                    <p class="balik-tautan"><a href="karya/smkarier/">Baca studi kasus</a><a href="https://smkarier.com" target="_blank" rel="noreferrer">smkarier.com<span class="sr-only"> (membuka tab baru)</span></a></p>
+                  </div>
+                  <figure class="alur alur--smk" data-alur="smk" data-maks="5" aria-hidden="true">
+                    <div class="alur-kepala"><span>Lamaran · Operator Produksi</span><span class="lencana l-muncul" data-l="1">Sesuai jurusan</span></div>
+                    <div class="smk">
+                      <div class="lamaran">
+                        <span class="lamaran-label">Pelamar</span>
+                        <b>Lulusan SMK · Teknik Pemesinan</b>
+                        <span class="lamaran-label">Status</span>
+                        <b class="status-papan" data-l="4" data-status>Diterima Bekerja</b>
+                      </div>
+                      <ol class="jejak">
+                        <li class="l-muncul" data-l="1"><span>Sen 09.12</span>Sedang Direview</li>
+                        <li class="l-muncul" data-l="2"><span>Rab 14.30</span>Masuk Shortlist</li>
+                        <li class="l-muncul" data-l="3"><span>Jum 09.00</span>Dijadwalkan Interview</li>
+                        <li class="l-muncul" data-l="4"><span>Sen 16.05</span>Diterima Bekerja</li>
+                      </ol>
+                    </div>
+                    <figcaption>Ilustrasi alur, bukan tangkapan layar · data contoh</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Stack ============ -->
+    <section class="stack permukaan-gelap" id="stack" aria-labelledby="stack-judul">
+      <div class="wadah">
+        <h2 class="judul-bagian" id="stack-judul">Laravel ada di 11 dari 12 sistem. <span class="judul-redup">Yang satu lagi, ALVA, memakai Go.</span></h2>
+
+        <div class="stack-tata">
+          <div class="stack-kategori">
+            <div class="kategori">
+              <h3 class="kategori-judul mono">Backend</h3>
+              <ul class="chip-daftar">
+                <li><button class="chip" type="button" data-tek="Laravel" data-sistem="01 02 03 04 05 06 08 09 10 11 12" disabled>Laravel</button></li>
+                <li><button class="chip" type="button" data-tek="Filament" data-sistem="01 02 03 08 10 11" disabled>Filament</button></li>
+                <li><button class="chip" type="button" data-tek="Livewire" data-sistem="03 08 11 12" disabled>Livewire</button></li>
+                <li><button class="chip" type="button" data-tek="Lumen" data-sistem="04" disabled>Lumen</button></li>
+                <li class="chip-diam">CodeIgniter</li>
+                <li><button class="chip" type="button" data-tek="Go (Echo)" data-sistem="07" disabled>Go (Echo)</button></li>
+              </ul>
+            </div>
+            <div class="kategori">
+              <h3 class="kategori-judul mono">Bahasa</h3>
+              <ul class="chip-daftar">
+                <li><button class="chip" type="button" data-tek="PHP" data-sistem="01 02 03 04 05 06 08 09 10 11 12" disabled>PHP</button></li>
+                <li><button class="chip" type="button" data-tek="JavaScript" data-sistem="03" disabled>JavaScript</button></li>
+                <li><button class="chip" type="button" data-tek="TypeScript" data-sistem="03 04 07" disabled>TypeScript</button></li>
+                <li><button class="chip" type="button" data-tek="Go" data-sistem="07 12" disabled>Go</button></li>
+                <li><button class="chip" type="button" data-tek="Python" data-sistem="12" disabled>Python</button></li>
+                <li class="chip-diam">Kotlin</li>
+              </ul>
+            </div>
+            <div class="kategori">
+              <h3 class="kategori-judul mono">Database</h3>
+              <ul class="chip-daftar">
+                <li><button class="chip" type="button" data-tek="MySQL" data-sistem="05 08 09 10 11" disabled>MySQL</button></li>
+                <li><button class="chip" type="button" data-tek="PostgreSQL" data-sistem="01 02 03 04 06 07 12" disabled>PostgreSQL</button></li>
+                <li class="chip-diam">Oracle DB</li>
+              </ul>
+            </div>
+            <div class="kategori">
+              <h3 class="kategori-judul mono">Frontend</h3>
+              <ul class="chip-daftar">
+                <li><button class="chip" type="button" data-tek="Tailwind CSS" data-sistem="01 02 03 04 05 06 08 10 11" disabled>Tailwind CSS</button></li>
+                <li><button class="chip" type="button" data-tek="React" data-sistem="04 07" disabled>React</button></li>
+                <li><button class="chip" type="button" data-tek="Next.js" data-sistem="04" disabled>Next.js</button></li>
+                <li><button class="chip" type="button" data-tek="Ionic" data-sistem="03" disabled>Ionic</button></li>
+              </ul>
+            </div>
+            <div class="kategori">
+              <h3 class="kategori-judul mono">Integrasi</h3>
+              <ul class="chip-daftar">
+                <li><button class="chip" type="button" data-tek="Xendit" data-sistem="08 09" disabled>Xendit</button></li>
+                <li><button class="chip" type="button" data-tek="Midtrans" data-sistem="08 12" disabled>Midtrans</button></li>
+                <li><button class="chip" type="button" data-tek="Tripay" data-sistem="08" disabled>Tripay</button></li>
+                <li><button class="chip" type="button" data-tek="Firebase" data-sistem="10 12" disabled>Firebase</button></li>
+                <li><button class="chip" type="button" data-tek="LDAP" data-sistem="01 02 03 04" disabled>LDAP</button></li>
+              </ul>
+            </div>
+            <div class="kategori">
+              <h3 class="kategori-judul mono">DevOps</h3>
+              <ul class="chip-daftar">
+                <li><button class="chip" type="button" data-tek="Docker" data-sistem="02 04 05 06 07 08 12" disabled>Docker</button></li>
+                <li><button class="chip" type="button" data-tek="GitLab CI" data-sistem="02 03 06" disabled>GitLab CI</button></li>
+                <li class="chip-diam">Cloud Server</li>
+              </ul>
+            </div>
+            <div class="kategori">
+              <h3 class="kategori-judul mono">Tools</h3>
+              <ul class="chip-daftar">
+                <li class="chip-diam">Git</li>
+                <li><button class="chip" type="button" data-tek="Pest" data-sistem="02 08 12" disabled>Pest</button></li>
+                <li><button class="chip" type="button" data-tek="Claude Code" data-sistem="01 02 03 04 05 06 07 08 09 10 12" disabled>Claude Code</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stack-panel">
+            <p class="stack-hasil" data-stack-hasil aria-live="polite">Dua belas sistem, 2023—2026.</p>
+            <ol class="papan-mini" aria-hidden="true">
+              <li data-no="01"><span class="pm-kartu"><span class="pm-muka"><span class="mono">01</span>CTR</span><span class="pm-punggung"></span></span></li>
+              <li data-no="02"><span class="pm-kartu"><span class="pm-muka"><span class="mono">02</span>TJSL</span><span class="pm-punggung"></span></span></li>
+              <li data-no="03"><span class="pm-kartu"><span class="pm-muka"><span class="mono">03</span>LIQUID IP</span><span class="pm-punggung"></span></span></li>
+              <li data-no="04"><span class="pm-kartu"><span class="pm-muka"><span class="mono">04</span>Neraca Sampah</span><span class="pm-punggung"></span></span></li>
+              <li data-no="05"><span class="pm-kartu"><span class="pm-muka"><span class="mono">05</span>SISDA ON 2.0</span><span class="pm-punggung"></span></span></li>
+              <li data-no="06"><span class="pm-kartu"><span class="pm-muka"><span class="mono">06</span>e-PPID</span><span class="pm-punggung"></span></span></li>
+              <li data-no="07"><span class="pm-kartu"><span class="pm-muka"><span class="mono">07</span>ALVA</span><span class="pm-punggung"></span></span></li>
+              <li data-no="08"><span class="pm-kartu"><span class="pm-muka"><span class="mono">08</span>Laundry</span><span class="pm-punggung"></span></span></li>
+              <li data-no="09"><span class="pm-kartu"><span class="pm-muka"><span class="mono">09</span>Tiket Kapal</span><span class="pm-punggung"></span></span></li>
+              <li data-no="10"><span class="pm-kartu"><span class="pm-muka"><span class="mono">10</span>Articoleder</span><span class="pm-punggung"></span></span></li>
+              <li data-no="11"><span class="pm-kartu"><span class="pm-muka"><span class="mono">11</span>Level Four</span><span class="pm-punggung"></span></span></li>
+              <li data-no="12"><span class="pm-kartu"><span class="pm-muka"><span class="mono">12</span>SMKarier</span><span class="pm-punggung"></span></span></li>
+            </ol>
+            <p class="stack-catatan">CodeIgniter, Kotlin, Oracle DB, Cloud Server, dan Git tidak bisa dipilih karena tidak saya kaitkan ke sistem mana pun di halaman ini. CodeIgniter dan Oracle DB ada di riwayat kerja di bawah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Riwayat ============ -->
+    <section class="riwayat permukaan-terang" id="riwayat" aria-labelledby="riwayat-judul">
+      <div class="wadah">
+        <h2 class="judul-bagian" id="riwayat-judul">Tiga perusahaan sebagai developer, satu yang saya dirikan bersama.</h2>
+
+        <div class="garis-waktu" aria-hidden="true">
+          <div class="gw-jalur">
+            <span class="gw-seg" data-seg="kadetech" style="--a:5.21%;--w:13.54%;--k:0"></span>
+            <span class="gw-label mono" style="--a:5.21%">Kadetech</span>
+            <span class="gw-seg" data-seg="majapahit" style="--a:18.75%;--w:40.63%;--k:1"></span>
+            <span class="gw-label mono" style="--a:18.75%">Majapahit</span>
+            <span class="gw-seg" data-seg="pln" style="--a:59.38%;--w:39.58%;--k:2"></span>
+            <span class="gw-label mono" style="--a:59.38%">PLN Indonesia Power</span>
+            <span class="gw-seg gw-seg--paralel" data-seg="smkarier" style="--a:83.33%;--w:15.63%;--k:3"></span>
+            <span class="gw-label gw-label--paralel mono" style="--a:83.33%">SMKarier</span>
+            <span class="gw-kini" style="--a:98.96%"></span>
+            <span class="gw-label gw-label--kini mono">Sekarang</span>
+          </div>
+          <ol class="gw-tahun mono">
+            <li style="--y:0">2019</li><li style="--y:1">2020</li><li style="--y:2">2021</li><li style="--y:3">2022</li>
+            <li style="--y:4">2023</li><li style="--y:5">2024</li><li style="--y:6">2025</li><li style="--y:7">2026</li>
+          </ol>
+        </div>
+
+        <ol class="riwayat-daftar bagi">
+          <li class="rk" data-seg="smkarier">
+            <p class="rk-waktu mono"><time>Sep 2025 — Sekarang</time><span>Bekasi</span></p>
+            <div class="rk-isi">
+              <h3>CTO &amp; Co-Founder</h3>
+              <p class="rk-tempat">PT SMKarier Inovasi Digital</p>
+              <p>Saya memimpin pengembangan SMKarier, platform karier untuk lulusan SMK dan vokasi, bersama tim kecil. Saya memegang arsitekturnya, aplikasi publik (Laravel dan Livewire), CMS (Go), layanan OCR KTP (Python), serta CI/CD dan rilisnya.</p>
+            </div>
+          </li>
+          <li class="rk" data-seg="pln">
+            <p class="rk-waktu mono"><time>Okt 2023 — Sekarang</time><span>Jakarta</span></p>
+            <div class="rk-isi">
+              <h3>Fullstack Developer</h3>
+              <p class="rk-tempat">PLN Indonesia Power</p>
+              <p>Membangun lebih dari lima aplikasi internal, di antaranya CTR, TJSL, LIQUID, dan Neraca Sampah. Isinya antara lain persetujuan berjenjang, PDF bertanda tangan elektronik, dan login dengan akun kantor lewat LDAP/Active Directory. Stack-nya Laravel, Filament, Livewire, Next.js, Tailwind CSS, PostgreSQL, dan Oracle DB.</p>
+            </div>
+          </li>
+          <li class="rk" data-seg="majapahit">
+            <p class="rk-waktu mono"><time>Jul 2020 — Sep 2023</time><span>Bekasi</span></p>
+            <div class="rk-isi">
+              <h3>Fullstack Developer</h3>
+              <p class="rk-tempat">PT Majapahit Teknologi Nusantara</p>
+              <p>Mengerjakan bermacam proyek klien: toko online (Bisma/Bintang Klender, Anstel, Korea Supermarket, Jimshoney), company profile (Asuransi Tri Pakarta, Akebono), Supplier Portal Akebono, Honda Power ID dengan poin GoPay/OVO, Simonas Kominfo, dan LPH Al-Mumtazah untuk sertifikasi halal. Kebanyakan dengan Laravel, Ionic, WooCommerce, dan MySQL atau PostgreSQL.</p>
+            </div>
+          </li>
+          <li class="rk" data-seg="kadetech">
+            <p class="rk-waktu mono"><time>Jun 2019 — Jun 2020</time><span>Karawang</span></p>
+            <div class="rk-isi">
+              <h3>Fullstack Developer</h3>
+              <p class="rk-tempat">PT Kadetech Media Nasional</p>
+              <p>Membuat portal berita KPU Karawang dengan CodeIgniter, sistem pemantauan penagihan, kasir Jangkar Elektronik, booking videotron Multivision Prima, integrasi pembayaran Xendit, dan aplikasi pembayaran robot trading.</p>
+            </div>
+          </li>
+          <li class="rk rk--pendidikan">
+            <p class="rk-waktu mono"><time>2022</time><span>Bandung</span></p>
+            <div class="rk-isi">
+              <h3>S1 Teknik Informatika</h3>
+              <p class="rk-tempat">STMIK Dharma Negara Bandung</p>
+              <p>Kuliah sambil bekerja sebagai developer, lulus tahun 2022.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Kontak ============ -->
+    <section class="kontak permukaan-gelap" id="kontak" aria-labelledby="kontak-judul">
+      <div class="wadah kontak-tata">
+        <div class="kontak-teks">
+          <h2 class="kontak-judul" id="kontak-judul">Ceritakan masalah yang ingin Anda selesaikan.</h2>
+          <p class="kontak-lede">Saya terbuka untuk proyek lepas dan kolaborasi. Ceritakan bagaimana prosesnya berjalan sekarang, siapa yang akan memakai aplikasinya, dan kapan perlu selesai.</p>
+          <a class="email-besar" href="mailto:alfianmaulana1411@gmail.com?subject=Diskusi%20proyek">alfianmaulana1411@gmail.com</a>
+          <div class="kontak-aksi">
+            <a class="tombol tombol--merah" href="mailto:alfianmaulana1411@gmail.com?subject=Diskusi%20proyek">Kirim email</a>
+            <a class="tombol tombol--garis" href="https://wa.me/6289607511877?text=Halo%20Alfian%2C%20saya%20mau%20diskusi%20proyek." target="_blank" rel="noreferrer">WhatsApp<span class="sr-only"> (membuka tab baru)</span></a>
+            <a class="tombol tombol--garis" href="https://www.linkedin.com/in/alfianm" target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (membuka tab baru)</span></a>
+            <button class="tombol tombol--garis" type="button" data-salin="alfianmaulana1411@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-salin-teks>Salin email</span>
+            </button>
+            <span class="sr-only" role="status" aria-live="polite" data-salin-status></span>
+          </div>
+        </div>
+
+        <!-- Kartu nama: berbalik sekali ke sisi kontak saat terlihat. -->
+        <div class="kartu-nama" data-kartu-nama>
+          <div class="kn-kartu">
+            <div class="kn-sisi kn-depan">
+              <div>
+                <p class="kn-nama">Alfian Maulana</p>
+                <p class="kn-peran mono">Fullstack Developer · Karawang</p>
+                <p class="kn-peran mono">CTO &amp; Co-Founder · SMKarier</p>
+              </div>
+              <svg class="kn-logo" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg>
+            </div>
+            <div class="kn-sisi kn-belakang">
+              <p class="kn-kepala mono"><span>Alfian Maulana</span><span>Kontak</span></p>
+              <dl class="kn-data">
+                <div><dt class="mono">Telepon</dt><dd><a href="tel:+6289607511877">+62 896-0751-1877</a></dd></div>
+                <div><dt class="mono">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alfianm" target="_blank" rel="noreferrer">linkedin.com/in/alfianm<span class="sr-only"> (membuka tab baru)</span></a></dd></div>
+                <div><dt class="mono">Lokasi</dt><dd>Karawang, 41371</dd></div>
+                <div><dt class="mono">Status</dt><dd>Terbuka untuk proyek lepas dan kolaborasi</dd></div>
+              </dl>
+            </div>
+          </div>
+          <button class="tombol-balik tombol-balik--gelap" type="button" data-balik-nama>Lihat sisi depan</button>
+        </div>
+      </div>
+
+      <footer class="kaki wadah">
+        <p>© 2026 Alfian Maulana</p>
+        <a href="#atas">Kembali ke atas</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

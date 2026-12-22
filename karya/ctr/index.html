@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Studi kasus CTR (Compliance to Regulation) — Alfian Maulana</title>
+  <meta name="description" content="Aplikasi internal PLN Indonesia Power untuk pengajuan kepatuhan regulasi: rantai persetujuan disusun otomatis sampai VP, revisi tercatat, dan PDF bertanda tangan elektronik.">
+  <link rel="canonical" href="https://www.alfianmaulana.my.id/karya/ctr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alfian Maulana">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://www.alfianmaulana.my.id/karya/ctr/">
+  <meta property="og:title" content="Studi kasus CTR (Compliance to Regulation)">
+  <meta property="og:description" content="Aplikasi internal PLN Indonesia Power untuk pengajuan kepatuhan regulasi: rantai persetujuan disusun otomatis sampai VP, revisi tercatat, dan PDF bertanda tangan elektronik.">
+  <meta property="og:image" content="https://www.alfianmaulana.my.id/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo AM dan nama Alfian Maulana, Fullstack Developer, CTO &amp; Co-Founder SMKarier">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#171514" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0D0C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/jost-nama.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Tema pilihan pengunjung (Terang/Gelap/Hitam); tanpa pilihan, halaman mengikuti sistem.
+    try {
+      var tema = localStorage.getItem('tema');
+      if (tema === 'terang' || tema === 'gelap' || tema === 'hitam') {
+        document.documentElement.setAttribute('data-tema', tema);
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = tema === 'terang' ? '#171514' : '#0E0D0C'; });
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="am-logo" viewBox="0 0 365 208"><path d="M 76 208 C 30 208 0 171 0 116 C 0 53 49 0 112 0 C 144 0 171 8 187 23 C 200 35 206 50 205 67 C 203 89 189 105 169 124 C 156 137 148 149 143 160 L 143 111 C 143 92 129 78 111 78 C 93 78 78 92 78 112 L 78 205 Q 78 208 76 208 Z"/><path d="M 198 16 C 216 5 238 0 259 0 C 319 0 365 48 365 113 L 365 205 Q 365 208 362 208 L 290 208 Q 288 208 288 205 L 288 119 C 288 101 274 87 257 87 C 240 87 226 101 226 119 L 226 205 Q 226 208 223 208 L 149 208 Q 146 208 146 205 C 146 175 159 154 181 133 C 207 109 221 90 221 65 C 221 45 213 29 198 16 Z"/></symbol></svg>
+  <a class="lompat" href="#isi">Lewati ke isi</a>
+
+  <header class="bilah">
+    <div class="bilah-dalam wadah">
+      <a class="merek" href="../../">
+        <svg class="merek-logo" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg>
+        <strong>Alfian Maulana</strong>
+        <span class="mono">Fullstack&nbsp;Developer&nbsp;· CTO&nbsp;SMKarier</span>
+      </a>
+      <nav class="nav-utama" aria-label="Navigasi utama">
+        <a href="../../#layanan">Layanan</a>
+        <a href="../../#sistem">Sistem</a>
+        <a href="../../#stack">Stack</a>
+        <a href="../../#riwayat">Riwayat</a>
+        <a href="../../#kontak">Kontak</a>
+      </nav>
+      <a class="status-kerja mono" href="../../#kontak">Terbuka untuk proyek lepas &amp; kolaborasi</a>
+      <button class="tombol-tema" type="button" data-tema-tombol><span class="tema-ikon" aria-hidden="true"></span><span class="tema-nama" aria-hidden="true">Tema</span></button>
+      <span class="sr-only" role="status" aria-live="polite" data-tema-status></span>
+      <a class="bilah-kontak" href="../../#kontak">Kontak</a>
+    </div>
+  </header>
+
+  <main id="isi" tabindex="-1">
+    <section class="sk-pembuka permukaan-gelap" id="atas" aria-labelledby="sk-judul">
+      <div class="wadah">
+        <p class="sk-jejak mono"><a href="../../#sistem">12 sistem</a><span aria-hidden="true">/</span><span>Studi kasus No. 01</span></p>
+        <h1 class="sk-judul" id="sk-judul">CTR — Compliance to Regulation</h1>
+        <p class="sk-lede">Aplikasi internal PLN Indonesia Power untuk mengajukan dan menyetujui dokumen kepatuhan regulasi. Pengajuan diperiksa berjenjang sampai VP, lalu keluar sebagai PDF yang sudah ditandatangani.</p>
+        <dl class="sk-isian">
+          <div><dt class="mono">Klien</dt><dd>PLN Indonesia Power</dd></div>
+          <div><dt class="mono">Tahun</dt><dd>2023—2026</dd></div>
+          <div><dt class="mono">Peran</dt><dd>Fullstack developer</dd></div>
+          <div><dt class="mono">Jenis</dt><dd>Aplikasi internal</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sk-isi permukaan-terang" aria-label="Isi studi kasus">
+      <div class="wadah layanan-daftar">
+        <div class="ly">
+          <h2 class="ly-judul">Konteks</h2>
+          <div class="ly-isi"><p>CTR adalah aplikasi internal PLN Indonesia Power untuk pengajuan kepatuhan terhadap regulasi. Karena aplikasinya internal, yang tampil di halaman ini hanya gambaran alurnya, tanpa tangkapan layar dan tanpa data.</p></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Masalah</h2>
+          <div class="ly-isi"><p>Setiap pengajuan harus diperiksa beberapa orang secara berurutan: atasan pemrakarsa, Manager Compliance, lalu VP. Kalau ada yang kurang, pengajuan dikembalikan untuk direvisi, dan semua langkah itu harus bisa ditelusuri lagi.</p></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Solusi</h2>
+          <div class="ly-isi">
+            <p>Saya membangunnya dengan Laravel dan Filament. Begitu pengajuan dikirim, rantai persetujuannya disusun otomatis dari data kepegawaian: sampai empat tingkat atasan, lalu Manager Compliance dan VP yang dicari berdasarkan jabatannya.</p>
+            <p>Penyetuju yang menekan Sign tercatat namanya, dan setelah semua menyetujui, aplikasi membuat PDF berisi nama penanda tangan dan stempel persetujuan. Login memakai akun kantor lewat LDAP, dan notifikasinya dikirim lewat email.</p>
+          </div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Peran saya</h2>
+          <div class="ly-isi"><p>Saya menulis sebagian besar kodenya (239 dari 257 commit): form pengajuan, rantai persetujuan, PDF, dan notifikasi. Rekan tim mengerjakan sisanya.</p></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Fitur utama</h2>
+          <div class="ly-isi">
+            <ul class="sk-fitur">
+              <li>Rantai persetujuan disusun otomatis dari data kepegawaian</li>
+              <li>Pengajuan bisa dikembalikan untuk revisi, dan setiap langkahnya tercatat</li>
+              <li>PDF dengan nama penanda tangan dan stempel persetujuan</li>
+              <li>Login akun kantor (LDAP) dan notifikasi email</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Teknologi</h2>
+          <div class="ly-isi"><ul class="chip-stack mono"><li>Laravel 10</li><li>Filament</li><li>PostgreSQL</li><li>LDAP</li><li>PDF</li><li>E-Sign</li></ul></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Hasil</h2>
+          <div class="ly-isi"><p>Pengajuan, revisi, persetujuan, dan tanda tangan berjalan di satu aplikasi, dan setiap langkahnya tercatat. Pemrakarsa bisa melihat pengajuannya sedang menunggu siapa.</p></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Visualisasi</h2>
+          <div class="ly-isi ly-isi--lebar">
+            <div class="sk-visual">
+              <div class="kartu">
+                <p class="kb-kepala mono"><span>Alur</span><span>Satu pengajuan</span></p>
+                <figure class="alur alur--ctr" data-alur="ctr" data-maks="8" aria-hidden="true">
+                  <div class="alur-kepala"><span>CTR · pengajuan</span><span class="lencana lencana--cap l-muncul" data-l="7">Ditandatangani</span></div>
+                  <ol class="langkah">
+                    <li class="l-cek" data-l="1">Pengajuan compliance</li>
+                    <li class="l-cek" data-l="2">Approval bertingkat</li>
+                    <li class="l-cek" data-l="3">Review Manager Compliance</li>
+                    <li class="l-cek" data-l="4">Revisi &amp; histori proses</li>
+                    <li class="l-cek" data-l="5">Tanda tangan pemrakarsa</li>
+                    <li class="l-cek" data-l="6">PDF &amp; notifikasi email</li>
+                  </ol>
+                  <div class="ttd"><span>Ditandatangani secara elektronik</span><span class="paraf l-gores" data-l="5">AM</span></div>
+                  <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                </figure>
+              </div>
+              <div class="kartu">
+                <p class="kb-kepala mono"><span>Bagan</span><span>Rantai persetujuan</span></p>
+                <div class="bagan">
+                  <ol class="rantai">
+                    <li>Pemrakarsa mengirim pengajuan</li>
+                    <li>Atasan, sampai empat tingkat<small>dicari dari data kepegawaian</small></li>
+                    <li>Manager Compliance<small>dicari dari jabatan</small></li>
+                    <li>VP<small>dicari dari jabatan</small></li>
+                    <li class="rantai-akhir">PDF bertanda tangan<small>nama penanda tangan, stempel persetujuan, email</small></li>
+                  </ol>
+                  <p class="bagan-catatan">Di tahap mana pun, pengajuan bisa dikembalikan ke pemrakarsa untuk direvisi, lalu diperiksa lagi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sk-penutup permukaan-gelap" aria-labelledby="penutup-judul">
+      <div class="wadah">
+        <h2 class="sk-penutup-judul" id="penutup-judul">Butuh aplikasi pengajuan dan persetujuan untuk kantor Anda?</h2>
+        <p class="pembuka-aksi">
+          <a class="tombol tombol--merah" href="../../#kontak">Diskusikan proyek</a>
+          <a class="tombol tombol--garis" href="../../#sistem">Lihat 12 sistem</a>
+        </p>
+        <nav class="sk-lain" aria-label="Studi kasus lain">
+          <p class="mono">Studi kasus lain</p>
+          <ul>
+            <li><a href="../laundry/">Laundry POS &amp; Laundry SaaS</a></li>
+            <li><a href="../smkarier/">SMKarier</a></li>
+          </ul>
+        </nav>
+      </div>
+      <footer class="kaki wadah">
+        <p>© 2026 Alfian Maulana</p>
+        <a href="#atas">Kembali ke atas</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="../../main.js" defer></script>
+</body>
+</html>

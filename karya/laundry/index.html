@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Studi kasus Laundry POS &amp; Laundry SaaS — Alfian Maulana</title>
+  <meta name="description" content="Kasir dan back office untuk satu usaha laundry yang kemudian saya ubah menjadi SaaS: pemilik laundry lain bisa mendaftar, membuka toko, dan membayar paket bulanan.">
+  <link rel="canonical" href="https://www.alfianmaulana.my.id/karya/laundry/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alfian Maulana">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://www.alfianmaulana.my.id/karya/laundry/">
+  <meta property="og:title" content="Studi kasus Laundry POS &amp; Laundry SaaS">
+  <meta property="og:description" content="Kasir dan back office untuk satu usaha laundry yang kemudian saya ubah menjadi SaaS: pemilik laundry lain bisa mendaftar, membuka toko, dan membayar paket bulanan.">
+  <meta property="og:image" content="https://www.alfianmaulana.my.id/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo AM dan nama Alfian Maulana, Fullstack Developer, CTO &amp; Co-Founder SMKarier">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#171514" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0D0C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/jost-nama.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Tema pilihan pengunjung (Terang/Gelap/Hitam); tanpa pilihan, halaman mengikuti sistem.
+    try {
+      var tema = localStorage.getItem('tema');
+      if (tema === 'terang' || tema === 'gelap' || tema === 'hitam') {
+        document.documentElement.setAttribute('data-tema', tema);
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = tema === 'terang' ? '#171514' : '#0E0D0C'; });
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="am-logo" viewBox="0 0 365 208"><path d="M 76 208 C 30 208 0 171 0 116 C 0 53 49 0 112 0 C 144 0 171 8 187 23 C 200 35 206 50 205 67 C 203 89 189 105 169 124 C 156 137 148 149 143 160 L 143 111 C 143 92 129 78 111 78 C 93 78 78 92 78 112 L 78 205 Q 78 208 76 208 Z"/><path d="M 198 16 C 216 5 238 0 259 0 C 319 0 365 48 365 113 L 365 205 Q 365 208 362 208 L 290 208 Q 288 208 288 205 L 288 119 C 288 101 274 87 257 87 C 240 87 226 101 226 119 L 226 205 Q 226 208 223 208 L 149 208 Q 146 208 146 205 C 146 175 159 154 181 133 C 207 109 221 90 221 65 C 221 45 213 29 198 16 Z"/></symbol></svg>
+  <a class="lompat" href="#isi">Lewati ke isi</a>
+
+  <header class="bilah">
+    <div class="bilah-dalam wadah">
+      <a class="merek" href="../../">
+        <svg class="merek-logo" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg>
+        <strong>Alfian Maulana</strong>
+        <span class="mono">Fullstack&nbsp;Developer&nbsp;· CTO&nbsp;SMKarier</span>
+      </a>
+      <nav class="nav-utama" aria-label="Navigasi utama">
+        <a href="../../#layanan">Layanan</a>
+        <a href="../../#sistem">Sistem</a>
+        <a href="../../#stack">Stack</a>
+        <a href="../../#riwayat">Riwayat</a>
+        <a href="../../#kontak">Kontak</a>
+      </nav>
+      <a class="status-kerja mono" href="../../#kontak">Terbuka untuk proyek lepas &amp; kolaborasi</a>
+      <button class="tombol-tema" type="button" data-tema-tombol><span class="tema-ikon" aria-hidden="true"></span><span class="tema-nama" aria-hidden="true">Tema</span></button>
+      <span class="sr-only" role="status" aria-live="polite" data-tema-status></span>
+      <a class="bilah-kontak" href="../../#kontak">Kontak</a>
+    </div>
+  </header>
+
+  <main id="isi" tabindex="-1">
+    <section class="sk-pembuka permukaan-gelap" id="atas" aria-labelledby="sk-judul">
+      <div class="wadah">
+        <p class="sk-jejak mono"><a href="../../#sistem">12 sistem</a><span aria-hidden="true">/</span><span>Studi kasus No. 08</span></p>
+        <h1 class="sk-judul" id="sk-judul">Laundry POS &amp; Laundry SaaS</h1>
+        <p class="sk-lede">Awalnya aplikasi kasir dan back office untuk satu usaha laundry. Belakangan saya ubah menjadi SaaS, jadi pemilik laundry lain bisa memakai aplikasi yang sama dengan paket bulanan.</p>
+        <dl class="sk-isian">
+          <div><dt class="mono">Klien</dt><dd>Usaha laundry</dd></div>
+          <div><dt class="mono">Tahun</dt><dd>2025—2026</dd></div>
+          <div><dt class="mono">Peran</dt><dd>Dikerjakan sendiri</dd></div>
+          <div><dt class="mono">Jenis</dt><dd>POS, lalu SaaS</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sk-isi permukaan-terang" aria-label="Isi studi kasus">
+      <div class="wadah layanan-daftar">
+        <div class="ly">
+          <h2 class="ly-judul">Konteks</h2>
+          <div class="ly-isi"><p>Versi pertama saya buat untuk satu usaha laundry pada Juli 2025. Pada September 2026 saya mulai versi SaaS-nya, supaya aplikasi yang sama bisa dipakai banyak usaha laundry.</p></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Masalah</h2>
+          <div class="ly-isi">
+            <p>Laundry punya cara hitung sendiri. Ada cucian per kilogram dan ada yang per potong, pelanggan bisa membayar sebagian dulu, dan struknya dicetak di printer thermal. Pemilik juga perlu melihat arus kas dan laba ruginya.</p>
+            <p>Untuk versi SaaS, pemilik laundry lain harus bisa mendaftar sendiri, membuka tokonya, dan membayar langganan tanpa diurus manual.</p>
+          </div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Solusi</h2>
+          <div class="ly-isi">
+            <p>Saya membangunnya dengan Laravel, Filament, dan Livewire. Kasirnya menghitung harga per kg atau per potong, mencatat pembayaran sebagian, dan mencetak struk thermal. Back office-nya mencatat paket member, rak penyimpanan, kurir, dan laporan keuangan. Satu usaha bisa punya beberapa outlet.</p>
+            <p>Versi SaaS menambahkan pendaftaran bisnis baru dan tagihan paket bulanan lewat payment gateway. Gateway-nya ada tiga, yaitu Midtrans, Xendit, dan Tripay, dan yang aktif dipilih lewat konfigurasi.</p>
+          </div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Peran saya</h2>
+          <div class="ly-isi"><p>Semuanya saya kerjakan sendiri: kasir, back office, versi SaaS, dan test-nya dengan Pest.</p></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Fitur utama</h2>
+          <div class="ly-isi">
+            <ul class="sk-fitur">
+              <li>Harga per kg atau per potong, dan pembayaran sebagian</li>
+              <li>Struk untuk printer thermal</li>
+              <li>Paket member, rak penyimpanan, dan kurir</li>
+              <li>Laporan arus kas dan laba rugi</li>
+              <li>Versi SaaS: pendaftaran bisnis baru dan paket bulanan</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Teknologi</h2>
+          <div class="ly-isi"><ul class="chip-stack mono"><li>Laravel 12</li><li>Filament</li><li>Livewire</li><li>MySQL</li><li>Pest</li><li>Midtrans</li><li>Xendit</li><li>Tripay</li><li>Docker</li></ul></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Hasil</h2>
+          <div class="ly-isi"><p>Aplikasi yang dibuat untuk satu usaha sekarang bisa dipakai banyak usaha laundry, masing-masing dengan tokonya sendiri dan tagihan langganan yang dibayar lewat payment gateway.</p></div>
+        </div>
+        <div class="ly">
+          <h2 class="ly-judul">Visualisasi</h2>
+          <div class="ly-isi ly-isi--lebar">
+            <div class="sk-visual">
+              <div class="kartu">
+                <p class="kb-kepala mono"><span>Alur</span><span>Dari satu usaha</span></p>
+                <figure class="alur alur--laundry" data-alur="laundry" data-maks="6" aria-hidden="true">
+                  <div class="alur-kepala"><span>Dari satu usaha</span><span class="lencana l-muncul" data-l="4">Multi-tenant</span></div>
+                  <div class="toko-tumpuk">
+                    <div class="toko toko--3 l-lipat" data-l="4"><b>Usaha 3</b><span>Paket bulanan</span></div>
+                    <div class="toko toko--2 l-lipat" data-l="3"><b>Usaha 2</b><span>Paket bulanan</span></div>
+                    <div class="toko toko--1"><b>Usaha 1</b><span>POS · per kg / per potong</span>
+                      <span class="toko-chip"><em class="l-muncul" data-l="1">Bayar sebagian</em><em class="l-muncul" data-l="2">Struk thermal</em></span>
+                    </div>
+                  </div>
+                  <p class="alur-hasil l-muncul" data-l="5">Midtrans · Xendit · Tripay</p>
+                  <figcaption>Ilustrasi alur, bukan tangkapan layar</figcaption>
+                </figure>
+              </div>
+              <div class="kartu">
+                <p class="kb-kepala mono"><span>Bagan</span><span>Dua versi</span></p>
+                <div class="bagan dua-versi">
+                  <div>
+                    <p class="bagan-sub">Versi pertama · Jul 2025</p>
+                    <ol class="rantai">
+                      <li>Satu usaha laundry<small>bisa punya beberapa outlet</small></li>
+                      <li>Kasir<small>per kg atau per potong, bayar sebagian, struk thermal</small></li>
+                      <li class="rantai-akhir">Laporan<small>arus kas dan laba rugi</small></li>
+                    </ol>
+                  </div>
+                  <div>
+                    <p class="bagan-sub">Versi SaaS · Sep 2026</p>
+                    <ol class="rantai">
+                      <li>Pemilik laundry mendaftar<small>membuka toko sendiri</small></li>
+                      <li>Paket bulanan<small>ditagih per bisnis</small></li>
+                      <li class="rantai-akhir">Pembayaran<small>Midtrans, Xendit, atau Tripay, satu yang aktif</small></li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sk-penutup permukaan-gelap" aria-labelledby="penutup-judul">
+      <div class="wadah">
+        <h2 class="sk-penutup-judul" id="penutup-judul">Butuh kasir atau back office untuk usaha Anda?</h2>
+        <p class="pembuka-aksi">
+          <a class="tombol tombol--merah" href="../../#kontak">Diskusikan proyek</a>
+          <a class="tombol tombol--garis" href="../../#sistem">Lihat 12 sistem</a>
+        </p>
+        <nav class="sk-lain" aria-label="Studi kasus lain">
+          <p class="mono">Studi kasus lain</p>
+          <ul>
+            <li><a href="../ctr/">CTR — Compliance to Regulation</a></li>
+            <li><a href="../smkarier/">SMKarier</a></li>
+          </ul>
+        </nav>
+      </div>
+      <footer class="kaki wadah">
+        <p>© 2026 Alfian Maulana</p>
+        <a href="#atas">Kembali ke atas</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="../../main.js" defer></script>
+</body>
+</html>
